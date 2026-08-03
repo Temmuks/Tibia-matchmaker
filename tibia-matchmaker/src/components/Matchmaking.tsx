@@ -12,7 +12,6 @@ const Matchmaking = (props: props) => {
 
   const handleSearch = () => {
     searchTeam(props.char);
-    console.log(props.char)
     console.log(team);
   };
   return (

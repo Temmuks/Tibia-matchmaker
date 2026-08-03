@@ -3,6 +3,7 @@ package com.github.Temmuks.tibia_matchmaker_server.Service;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -13,17 +14,16 @@ public class QueueService {
 
     private HashMap<String, List<CharacterDto>> queueHashMap = new HashMap<>();
 
-    public List<CharacterDto> match (String worldName) throws Exception {
-        System.out.println(1);
+    public List<CharacterDto> match (CharacterDto character) throws Exception {
+        List<CharacterDto> characters = queueHashMap.get(character.getWorld());
 
-        List<CharacterDto> characters = queueHashMap.get(worldName);
-        System.out.println(characters.size());
-
-        List<CharacterDto> matchableCharacterDtos = characters.stream().filter(c -> c.getLevel() > (c.getLevel() / 2) * 3 && c.getLevel() < (c.getLevel() / 3) * 2 && c.getVocation() != c.getVocation()).toList();
-
-        System.out.println(matchableCharacterDtos.size());
+        List<CharacterDto> matchableCharacterDtos = characters.stream()
+            .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
+            .filter(c -> c.getVocation() != character.getVocation())
+            .collect(Collectors.toList());
 
         if (matchableCharacterDtos.size() > 0) {
+            matchableCharacterDtos.add(character);
             return matchableCharacterDtos;
         }
 
