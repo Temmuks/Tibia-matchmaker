@@ -1,5 +1,5 @@
 import React from "react";
-import type { CharType } from "../types/charType";
+import type { CharType } from "../types/CharType";
 
 interface props {
   char: CharType;
