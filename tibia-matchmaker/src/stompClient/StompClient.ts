@@ -8,7 +8,7 @@ export const createStompClient = (
   const backendApi = import.meta.env.VITE_BACKEND_URL ?? "";
 
   const client = new Client({
-    webSocketFactory: () => new SockJS(backendApi + "/ws"),
+    webSocketFactory: () => new SockJS("http://localhost:3030/ws"),
     reconnectDelay: 5000,
     debug: (str) => console.log("Log: ", str),
   });
