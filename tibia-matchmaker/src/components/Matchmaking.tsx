@@ -1,5 +1,6 @@
 import React from "react";
 import type { CharType } from "../types/CharType";
+import { useMatchmaking } from "../hooks/useMatchmaking";
 
 interface props {
   char: CharType;
@@ -7,6 +8,12 @@ interface props {
 }
 
 const Matchmaking = (props: props) => {
+  const { team, searchTeam } = useMatchmaking();
+
+  const handleSearch = () => {
+    searchTeam(props.char);
+    console.log(team);
+  };
   return (
     <div>
       <h1>Welcome to Tibia-Matchmaking</h1>
@@ -32,7 +39,13 @@ const Matchmaking = (props: props) => {
         <h4>Level: {props.char.level}</h4>
         <h4>World: {props.char.world}</h4>
       </div>
-      <button>Find Teamhunt</button>
+      <button
+        onClick={() => {
+          handleSearch;
+        }}
+      >
+        Find Teamhunt
+      </button>
     </div>
   );
 };
