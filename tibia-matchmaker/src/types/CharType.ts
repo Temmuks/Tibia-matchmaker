@@ -4,6 +4,7 @@ type CharType = {
   level: number;
   world: string;
   guild: string;
+  partyVocations: string[];
 };
 
 export type { CharType };
