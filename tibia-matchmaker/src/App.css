@@ -1,0 +1,7 @@
+.box{
+    padding: 2rem;
+    margin: 2rem;
+    border: 1px solid;
+    border-radius: 10px;
+    border-color: rgb(43, 226, 52);
+}

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import type { CharType } from "../types/CharType";
 import { useMatchmaking } from "../hooks/useMatchmaking";
+import "../App.css";
 
 interface props {
   char: CharType;
@@ -8,12 +9,20 @@ interface props {
 }
 
 const Matchmaking = (props: props) => {
-  const { team, searchTeam } = useMatchmaking();
+  const { team, searchTeam, setTeam } = useMatchmaking();
+  const [searching, setSearching] = useState(false);
 
   const handleSearch = () => {
     searchTeam(props.char);
-    console.log(team);
+    setSearching(true);
+    console.log("this is your team: " + team);
   };
+
+  const handleOnAccept = () => {
+    setSearching(false);
+    setTeam([]);
+  };
+
   return (
     <div>
       <h1>Welcome to Tibia-Matchmaking</h1>
@@ -46,6 +55,31 @@ const Matchmaking = (props: props) => {
       >
         Find Teamhunt
       </button>
+
+      {(team?.length ?? 0) == 0 && !searching ? (
+        <div></div>
+      ) : (team?.length ?? 0) === 0 && searching ? (
+        <div>Searching for team</div>
+      ) : (
+        <div className="box">
+          <h3>We found a matching party for you!</h3>
+          {team.map((c) => (
+            <div>
+              <h4>{c.character}</h4>
+              <p>{c.vocation}</p>
+              <p>{c.level}</p>
+              <p>{c.world}</p>
+            </div>
+          ))}
+          <button
+            onClick={() => {
+              handleOnAccept();
+            }}
+          >
+            Accept
+          </button>
+        </div>
+      )}
     </div>
   );
 };

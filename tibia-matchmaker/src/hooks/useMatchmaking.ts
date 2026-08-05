@@ -13,8 +13,7 @@ export const useMatchmaking = () => {
 
   useEffect(() => {
     const client = createStompClient((char) => {
-      console.log(char)
-      setTeam((prev) => [...prev, char]);
+      setTeam(char);
     }, `/topic/reply/${name}`);
     client.activate();
     clientRef.current = client;
@@ -25,11 +24,10 @@ export const useMatchmaking = () => {
   }, []);
 
   const searchTeam = (msg: CharType) => {
-    console.log(msg)
     clientRef.current?.publish({
       destination: `/app/matchmaker/queue/${name}`,
       body: JSON.stringify(msg),
     });
   };
-  return { searchTeam, team };
+  return { searchTeam, team, setTeam };
 };
