@@ -10,6 +10,7 @@ const AddCharacter = () => {
   const [level, setLevel] = useState(0);
   const [world, setWorld] = useState("no world found");
   const [vocation, setVocation] = useState("");
+  const [guild, setGuild] = useState("");
 
   async function handleCharacterAdd(name: string): Promise<void> {
     console.log("THIS IS MY NAME:" + " " + name);
@@ -22,6 +23,7 @@ const AddCharacter = () => {
     setLevel(characterData.level);
     setWorld(characterData.world);
     setVocation(characterData.vocation);
+    setGuild(characterData.guild.name);
     localStorage.setItem("character", characterData.name);
     window.dispatchEvent(new Event("storage"));
   }
@@ -50,7 +52,7 @@ const AddCharacter = () => {
 
   return (
     <Matchmaking
-      char={{ character, vocation, level, world }}
+      char={{ character, vocation, level, world, guild }}
       onRefresh={() => handleCharacterAdd(character)}
     />
   );

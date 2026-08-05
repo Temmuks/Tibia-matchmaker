@@ -47,6 +47,7 @@ const Matchmaking = (props: props) => {
         <h4>Vocation: {props.char.vocation}</h4>
         <h4>Level: {props.char.level}</h4>
         <h4>World: {props.char.world}</h4>
+        <h4>Guild: {props.char.guild}</h4>
       </div>
       <button
         onClick={() => {
