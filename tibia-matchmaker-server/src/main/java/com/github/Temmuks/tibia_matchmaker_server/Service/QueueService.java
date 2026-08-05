@@ -17,9 +17,27 @@ public class QueueService {
     public List<CharacterDto> match (CharacterDto character) throws Exception {
         List<CharacterDto> characters = queueHashMap.get(character.getWorld());
 
+        if (character.isInParty()) {
+            List<CharacterDto> matchableCharacterDtos = characters.stream()
+                .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
+                .filter(c -> character.getParty().getReqiureVocation().contains(c.getVocation()))
+                .filter(c -> !c.isInParty() && character.getParty().getReqiureVocation().contains(c.getVocation()))
+                .filter(c -> c.isInQueue())
+                .collect(Collectors.toList());
+
+            if (matchableCharacterDtos.size() > 0) {
+                for (CharacterDto members : character.getParty().getMembers()) {
+                    matchableCharacterDtos.add(members);
+                }
+                return matchableCharacterDtos;
+            }
+        }
+
         List<CharacterDto> matchableCharacterDtos = characters.stream()
             .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
-            .filter(c -> c.getVocation() != character.getVocation())
+            .filter(c -> character.getPartyVocations().contains(c.getVocation()))
+            .filter(c -> c.isInParty() && c.getParty().getReqiureVocation().contains(character.getVocation()))
+            .filter(c -> c.isInQueue())
             .collect(Collectors.toList());
 
         if (matchableCharacterDtos.size() > 0) {

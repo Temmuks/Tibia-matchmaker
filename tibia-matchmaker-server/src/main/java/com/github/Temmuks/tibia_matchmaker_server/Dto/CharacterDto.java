@@ -1,5 +1,7 @@
 package com.github.Temmuks.tibia_matchmaker_server.Dto;
 
+import java.util.ArrayList;
+
 public class CharacterDto {
 
     private String character;
@@ -11,6 +13,14 @@ public class CharacterDto {
     private String world;
 
     private int level;
+
+    private boolean inParty;
+
+    private PartyDto party;
+
+    private ArrayList<String> partyVocations;
+
+    private boolean inQueue = true;
 
     public String getGuild() {
         return guild;
@@ -52,6 +62,36 @@ public class CharacterDto {
         this.character = character;
     }
 
-    
+    public PartyDto getParty() {
+        return party;
+    }
+
+    public void setParty(PartyDto party) {
+        this.party = party;
+    }
+
+    public boolean isInParty() {
+        return inParty;
+    }
+
+    public void setInParty(boolean inParty) {
+        this.inParty = inParty;
+    }
+
+    public ArrayList<String> getPartyVocations() {
+        return partyVocations;
+    }
+
+    public void setPartyVocations(ArrayList<String> partyVocations) {
+        this.partyVocations = partyVocations;
+    }
+
+    public boolean isInQueue() {
+        return inQueue;
+    }
+
+    public void setInQueue(boolean inQueue) {
+        this.inQueue = inQueue;
+    }
 
 }
