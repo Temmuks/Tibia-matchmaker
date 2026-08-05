@@ -19,6 +19,7 @@ public class QueueService {
 
         if (character.isInParty()) {
             List<CharacterDto> matchableCharacterDtos = characters.stream()
+                .filter(c -> c.getCharacter() != character.getCharacter())
                 .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
                 .filter(c -> character.getParty().getReqiureVocation().contains(c.getVocation()))
                 .filter(c -> !c.isInParty() && character.getParty().getReqiureVocation().contains(c.getVocation()))
@@ -34,9 +35,9 @@ public class QueueService {
         }
 
         List<CharacterDto> matchableCharacterDtos = characters.stream()
+            .filter(c -> c.getCharacter() != character.getCharacter())
             .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
-            .filter(c -> character.getPartyVocations().contains(c.getVocation()))
-            .filter(c -> c.isInParty() && c.getParty().getReqiureVocation().contains(character.getVocation()))
+            .filter(c -> c.getPartyVocations().contains(character.getVocation().length() > 8 ? character.getVocation().split(" ")[1] : character.getVocation()))
             .filter(c -> c.isInQueue())
             .collect(Collectors.toList());
 
