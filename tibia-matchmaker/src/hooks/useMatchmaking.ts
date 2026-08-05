@@ -2,12 +2,11 @@ import type { Client } from "@stomp/stompjs";
 import { createStompClient } from "../stompClient/StompClient";
 import { useEffect, useRef, useState } from "react";
 import type { CharType } from "../types/CharType";
-import Api from "../data/api";
 
 export const useMatchmaking = () => {
   const clientRef = useRef<Client | null>(null);
   const [team, setTeam] = useState<CharType[]>([]);
-  const [name, setName] = useState<string>(() => {
+  const [name] = useState<string>(() => {
     return localStorage.getItem("character") ?? "";
   });
 
@@ -25,7 +24,7 @@ export const useMatchmaking = () => {
 
   const searchTeam = (msg: CharType) => {
     clientRef.current?.publish({
-      destination: `/app/matchmaker/queue/${name}`,
+      destination: `/app/matchmaker/queue/`,
       body: JSON.stringify(msg),
     });
   };
