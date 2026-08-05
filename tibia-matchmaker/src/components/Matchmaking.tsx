@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { CharType } from "../types/CharType";
 import { useMatchmaking } from "../hooks/useMatchmaking";
 import "../App.css";
@@ -6,14 +6,17 @@ import "../App.css";
 interface props {
   char: CharType;
   onRefresh: (character: string) => void;
+  updateSearchVocations(vocation: string, e: any): void;
 }
 
-const Matchmaking = (props: props) => {
+const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
   const { team, searchTeam, setTeam } = useMatchmaking();
   const [searching, setSearching] = useState(false);
 
+  const vocations = ["Knight", "Sorcerer", "Druid", "Monk", "Paladin"]
+
   const handleSearch = () => {
-    searchTeam(props.char);
+    searchTeam(char);
     setSearching(true);
     console.log("this is your team: " + team);
   };
@@ -38,16 +41,23 @@ const Matchmaking = (props: props) => {
       <div>
         <button
           onClick={() => {
-            props.onRefresh(props.char.character);
+            onRefresh(char.character);
           }}
         >
           Refresh
         </button>
-        <h3>Charactername: {props.char.character}</h3>
-        <h4>Vocation: {props.char.vocation}</h4>
-        <h4>Level: {props.char.level}</h4>
-        <h4>World: {props.char.world}</h4>
-        <h4>Guild: {props.char.guild}</h4>
+        <h3>Charactername: {char.character}</h3>
+        <h4>Vocation: {char.vocation}</h4>
+        <h4>Level: {char.level}</h4>
+        <h4>World: {char.world}</h4>
+        <h4>Guild: {char.guild}</h4>
+      </div>
+      <div>
+        {vocations.map(v => (
+          <p>{v} <input type="checkbox" value={v} key={v} checked={char.partyVocations.includes(v)} onChange={(e) => {
+            updateSearchVocations(v, e)
+          }} /></p>
+        ))}
       </div>
       <button
         onClick={() => {

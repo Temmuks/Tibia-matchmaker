@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Api from "../data/api";
 import Matchmaking from "./Matchmaking";
 
@@ -11,6 +11,7 @@ const AddCharacter = () => {
   const [world, setWorld] = useState("no world found");
   const [vocation, setVocation] = useState("");
   const [guild, setGuild] = useState("");
+  const [partyVocations, setPartyVocations] = useState<string[]>([]);
 
   async function handleCharacterAdd(name: string): Promise<void> {
     console.log("THIS IS MY NAME:" + " " + name);
@@ -52,8 +53,11 @@ const AddCharacter = () => {
 
   return (
     <Matchmaking
-      char={{ character, vocation, level, world, guild }}
+      char={{ character, vocation, level, world, guild, partyVocations }}
       onRefresh={() => handleCharacterAdd(character)}
+      updateSearchVocations={(vocation: string, e: any) => {
+        setPartyVocations((prev) => e.target.checked ? [...prev, vocation] : prev.filter((item) => item !== vocation));
+      }}
     />
   );
 };
