@@ -28,5 +28,12 @@ export const useMatchmaking = () => {
       body: JSON.stringify(msg),
     });
   };
-  return { searchTeam, team, setTeam };
+
+  const acceptParty = (msg: CharType) => {
+    clientRef.current?.publish({
+      destination: `/app/matchmaker/accept`,
+      body: JSON.stringify(msg),
+    });
+  };
+  return { searchTeam, team, setTeam, acceptParty };
 };

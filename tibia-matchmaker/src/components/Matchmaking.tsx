@@ -10,10 +10,10 @@ interface props {
 }
 
 const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
-  const { team, searchTeam, setTeam } = useMatchmaking();
+  const { team, searchTeam, setTeam, acceptParty } = useMatchmaking();
   const [searching, setSearching] = useState(false);
 
-  const vocations = ["Knight", "Sorcerer", "Druid", "Monk", "Paladin"]
+  const vocations = ["Knight", "Sorcerer", "Druid", "Monk", "Paladin"];
 
   const handleSearch = () => {
     searchTeam(char);
@@ -23,7 +23,7 @@ const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
 
   const handleOnAccept = () => {
     setSearching(false);
-    setTeam([]);
+    acceptParty(char);
   };
 
   return (
@@ -53,11 +53,22 @@ const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
         <h4>Guild: {char.guild}</h4>
       </div>
       <div>
-        {vocations.map(v => (
-          <p>{v} <input type="checkbox" value={v} key={v} checked={char.partyVocations.includes(v)} onChange={(e) => {
-            updateSearchVocations(v, e)
-          }} /></p>
-        ))}
+        {vocations
+          .filter((v) => v !== char.vocation.split(" ")[1])
+          .map((v) => (
+            <p>
+              {v}{" "}
+              <input
+                type="checkbox"
+                value={v}
+                key={v}
+                checked={char.partyVocations.includes(v)}
+                onChange={(e) => {
+                  updateSearchVocations(v, e);
+                }}
+              />
+            </p>
+          ))}
       </div>
       <button
         onClick={() => {
