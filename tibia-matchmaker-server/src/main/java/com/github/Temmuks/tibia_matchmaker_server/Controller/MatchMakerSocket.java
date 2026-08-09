@@ -7,7 +7,10 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.github.Temmuks.tibia_matchmaker_server.Dto.AcceptDeclineInviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.CharacterDto;
+import com.github.Temmuks.tibia_matchmaker_server.Dto.InviteDto;
+import com.github.Temmuks.tibia_matchmaker_server.Service.PartyService;
 import com.github.Temmuks.tibia_matchmaker_server.Service.QueueService;
 
 @RestController
@@ -15,10 +18,12 @@ public class MatchMakerSocket {
 
     private QueueService queueService;
     private SimpMessagingTemplate messagingTemplate;
+    private PartyService partyService;
 
-    public MatchMakerSocket(QueueService queueService, SimpMessagingTemplate messagingTemplate) {
+    public MatchMakerSocket(QueueService queueService, SimpMessagingTemplate messagingTemplate, PartyService partyService) {
         this.queueService = queueService;
         this.messagingTemplate = messagingTemplate;
+        this.partyService = partyService;
     }
 
     @MessageMapping("/matchmaker/queue/")
@@ -27,11 +32,12 @@ public class MatchMakerSocket {
 
         try {
             List<CharacterDto> match = queueService.match(characterDto);
-            for (CharacterDto c : match) {
-                c.setInQueue(false);
-                messagingTemplate.convertAndSend("/topic/reply/" + c.getCharacter(), match);
-            }
+            InviteDto invites = partyService.createParty(match);
 
+            invites.getPartyMembers().forEach((member, status) -> {
+                member.setInQueue(false);
+                messagingTemplate.convertAndSend("/topic/reply/" + member.getCharacter(), invites);
+            });
         } catch (Exception e) {
             messagingTemplate.convertAndSend("/topic/reply" + characterDto.getCharacter(), e.getMessage());
         }
@@ -39,8 +45,8 @@ public class MatchMakerSocket {
     }
 
     @MessageMapping("/matchmaker/accept")
-    public void Accept (@Payload List<CharacterDto> cList) {
-        
+    public void Accept (@Payload AcceptDeclineInviteDto invite) {
+
     }
 
 }
