@@ -1,28 +1,25 @@
 package com.github.Temmuks.tibia_matchmaker_server.Dto;
 
-import java.util.HashMap;
-import java.util.UUID;
-
-import com.github.Temmuks.tibia_matchmaker_server.Enum.StatusEnum;
-
 public class InviteDto {
     
-    private UUID partyId;
-    private HashMap<CharacterDto, StatusEnum> partyMembers;
+    private String partyId;
+    private int partySize;
 
-    public InviteDto (UUID partyId, HashMap<CharacterDto, StatusEnum> partyMembers) {
+    public InviteDto (String partyId, int partySize) {
         this.partyId = partyId;
-        this.partyMembers = partyMembers;
+        this.partySize = partySize;
     }
 
-    public UUID getPartyId() {
+    public int getPartySize() {
+        return partySize;
+    }
+
+    public void setPartySize(int partySize) {
+        this.partySize = partySize;
+    }
+
+    public String getPartyId() {
         return partyId;
     }
-
-    public HashMap<CharacterDto, StatusEnum> getPartyMembers() {
-        return partyMembers;
-    }
-
-    
 
 }
