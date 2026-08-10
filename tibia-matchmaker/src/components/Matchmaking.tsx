@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { CharType } from "../types/CharType";
 import { useMatchmaking } from "../hooks/useMatchmaking";
 import "../App.css";
-import { useParty } from "../hooks/useParty";
 import AcceptComponent from "./AcceptComponent";
 
 interface props {

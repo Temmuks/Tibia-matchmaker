@@ -1,11 +1,9 @@
-import type { Client } from "@stomp/stompjs";
-import { createStompClient } from "../stompClient/StompClient";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { CharType } from "../types/CharType";
 import type { PartyType } from "../types/PartyType";
+import { sendMessage, subscribe } from "../stompClient/stomp";
 
 export const useMatchmaking = () => {
-  const clientRef = useRef<Client | null>(null);
   const [team, setTeam] = useState<CharType[]>([]);
   const [name] = useState<string>(() => {
     return localStorage.getItem("character") ?? "";
@@ -13,22 +11,17 @@ export const useMatchmaking = () => {
   const [party, setParty] = useState<PartyType>();
 
   useEffect(() => {
-    const client = createStompClient((p) => {
-      setParty(p);
-    }, `/topic/reply/${name}`);
-    client.activate();
-    clientRef.current = client;
+    const unsubscribe = subscribe((p) => {
+      setParty(p)
+    }, `/topic/reply/${name}`)
 
     return () => {
-      client.deactivate();
+      unsubscribe()
     };
   }, []);
 
   const searchTeam = (msg: CharType) => {
-    clientRef.current?.publish({
-      destination: `/app/matchmaker/queue/`,
-      body: JSON.stringify(msg),
-    });
+    sendMessage("/app/matchmaker/queue/", JSON.stringify(msg));
   };
 
   return { searchTeam, team, setTeam, party, setParty };
