@@ -1,18 +1,19 @@
 package com.github.Temmuks.tibia_matchmaker_server.Dto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
 public class PartyDto {
 
-    private List<CharacterDto> members;
+    private List<CharacterDto> members = new ArrayList<>();
     private int partySize;
 
     private int highestLevel = 0;
     private int lowestLevel = 0;
 
-    private List<String> reqiureVocation;
-    private List<String> exsitingVocation;
+    private List<String> reqiureVocation = new ArrayList<>();
+    private List<String> exsitingVocation = new ArrayList<>();
 
     public List<CharacterDto> getMembers() {
         return members;

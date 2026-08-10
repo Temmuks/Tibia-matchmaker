@@ -1,7 +1,5 @@
 package com.github.Temmuks.tibia_matchmaker_server.Dto;
 
-import java.util.UUID;
-
 public class AcceptDeclineInviteDto {
 
     private String partyId;

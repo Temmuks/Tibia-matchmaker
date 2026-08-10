@@ -31,7 +31,7 @@ public class PartyService {
     }
 
     public void acceptedPartyInvite (AcceptDeclineInviteDto invite) {
-        PartyDto party = activePartys.get(invite.getPartyId());
+        PartyDto party = activePartys.get(UUID.fromString(invite.getPartyId()));
 
         party.addMember(invite.getCharacter());
         party.addExistingVocation(invite.getCharacter().getVocation());
