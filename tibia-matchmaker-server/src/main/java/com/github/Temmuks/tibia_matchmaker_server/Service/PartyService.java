@@ -4,27 +4,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.stereotype.Service;
+
 import com.github.Temmuks.tibia_matchmaker_server.Dto.AcceptDeclineInviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.CharacterDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.InviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.PartyDto;
-import com.github.Temmuks.tibia_matchmaker_server.Enum.StatusEnum;
-
+@Service
 public class PartyService {
     
     private HashMap<UUID, PartyDto> activePartys = new HashMap<>();
 
     public InviteDto createParty (List<CharacterDto> members) {
         UUID pUuid = UUID.randomUUID();
-        HashMap<CharacterDto, StatusEnum> inviteStatusList = new HashMap<>();
-        
-        for (CharacterDto member : members) {
-            inviteStatusList.put(member, StatusEnum.PENDING);
-        }
 
-        activePartys.put(pUuid, new PartyDto());
+        PartyDto partyDto = new PartyDto();
+        partyDto.setPartySize(members.size());
+        activePartys.put(pUuid, partyDto);
 
-        return new InviteDto(pUuid, inviteStatusList);
+
+        return new InviteDto(pUuid.toString(), members.size());
     }
 
     public void removeParty (UUID pUuid) {
