@@ -46,7 +46,8 @@ public class MatchMakerSocket {
 
     @MessageMapping("/matchmaker/accept")
     public void Accept (@Payload AcceptDeclineInviteDto invite) {
-        
+        partyService.acceptedPartyInvite(invite);
+        messagingTemplate.convertAndSend("/topic/party/" + invite.getPartyId(), "Accepted");
     }
 
 }
