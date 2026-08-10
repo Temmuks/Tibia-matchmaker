@@ -2,6 +2,7 @@ import type { Client } from "@stomp/stompjs";
 import { createStompClient } from "../stompClient/StompClient";
 import { useEffect, useRef, useState } from "react";
 import type { CharType } from "../types/CharType";
+import type { PartyType } from "../types/PartyType";
 
 export const useMatchmaking = () => {
   const clientRef = useRef<Client | null>(null);
