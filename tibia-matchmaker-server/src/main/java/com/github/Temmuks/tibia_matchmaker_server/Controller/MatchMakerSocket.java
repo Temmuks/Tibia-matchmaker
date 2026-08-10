@@ -1,5 +1,6 @@
 package com.github.Temmuks.tibia_matchmaker_server.Controller;
 
+import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -49,7 +50,9 @@ public class MatchMakerSocket {
     public void Accept(@Payload AcceptDeclineInviteDto invite) {
         partyService.acceptedPartyInvite(invite);
         System.out.println(invite.getPartyId());
-        messagingTemplate.convertAndSend("/topic/party/" + invite.getPartyId(), "Accepted");
+        HashMap<String, String> test = new HashMap<>();
+        test.put("Status", "Accepted");
+        messagingTemplate.convertAndSend("/topic/party/" + invite.getPartyId(), test);
     }
 
 }
