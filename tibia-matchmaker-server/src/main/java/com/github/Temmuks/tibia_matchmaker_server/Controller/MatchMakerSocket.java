@@ -34,10 +34,10 @@ public class MatchMakerSocket {
             List<CharacterDto> match = queueService.match(characterDto);
             InviteDto invites = partyService.createParty(match);
 
-            invites.getPartyMembers().forEach((member, status) -> {
-                member.setInQueue(false);
-                messagingTemplate.convertAndSend("/topic/reply/" + member.getCharacter(), invites);
-            });
+            for (CharacterDto character : match) {
+                character.setInQueue(false);
+                messagingTemplate.convertAndSend("/topic/reply/" + character.getCharacter(), invites);
+            }
         } catch (Exception e) {
             messagingTemplate.convertAndSend("/topic/reply" + characterDto.getCharacter(), e.getMessage());
         }
@@ -46,7 +46,7 @@ public class MatchMakerSocket {
 
     @MessageMapping("/matchmaker/accept")
     public void Accept (@Payload AcceptDeclineInviteDto invite) {
-
+        
     }
 
 }
