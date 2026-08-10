@@ -20,14 +20,15 @@ public class MatchMakerSocket {
     private SimpMessagingTemplate messagingTemplate;
     private PartyService partyService;
 
-    public MatchMakerSocket(QueueService queueService, SimpMessagingTemplate messagingTemplate, PartyService partyService) {
+    public MatchMakerSocket(QueueService queueService, SimpMessagingTemplate messagingTemplate,
+            PartyService partyService) {
         this.queueService = queueService;
         this.messagingTemplate = messagingTemplate;
         this.partyService = partyService;
     }
 
     @MessageMapping("/matchmaker/queue/")
-    public void Matchmaker (@Payload CharacterDto characterDto) {
+    public void Matchmaker(@Payload CharacterDto characterDto) {
         queueService.addToQueue(characterDto);
 
         try {
@@ -41,12 +42,13 @@ public class MatchMakerSocket {
         } catch (Exception e) {
             messagingTemplate.convertAndSend("/topic/reply" + characterDto.getCharacter(), e.getMessage());
         }
-        
+
     }
 
     @MessageMapping("/matchmaker/accept")
-    public void Accept (@Payload AcceptDeclineInviteDto invite) {
+    public void Accept(@Payload AcceptDeclineInviteDto invite) {
         partyService.acceptedPartyInvite(invite);
+        System.out.println(invite.getPartyId());
         messagingTemplate.convertAndSend("/topic/party/" + invite.getPartyId(), "Accepted");
     }
 

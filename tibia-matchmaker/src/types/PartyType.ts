@@ -1,8 +1,8 @@
 import type { CharType } from "./CharType";
 
 type PartyType = {
-  partyId: string;
-  party: CharType[];
+  partyId: string | undefined;
+  character: CharType;
 };
 
 export type { PartyType };

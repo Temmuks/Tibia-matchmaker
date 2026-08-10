@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import type { CharType } from "../types/CharType";
 import { useMatchmaking } from "../hooks/useMatchmaking";
 import "../App.css";
+import { useParty } from "../hooks/useParty";
+import AcceptComponent from "./AcceptComponent";
 
 interface props {
   char: CharType;
@@ -10,7 +12,7 @@ interface props {
 }
 
 const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
-  const { team, searchTeam, setTeam, acceptParty } = useMatchmaking();
+  const { team, searchTeam, setTeam, party } = useMatchmaking();
   const [searching, setSearching] = useState(false);
 
   const vocations = ["Knight", "Sorcerer", "Druid", "Monk", "Paladin"];
@@ -21,17 +23,13 @@ const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
     console.log("this is your team: " + team);
   };
 
-  const handleOnAccept = () => {
-    setSearching(false);
-    acceptParty(char);
-  };
-
   useEffect(() => {
     onRefresh(char.character);
   });
 
   return (
     <div>
+      <h1>{party?.partyId}</h1>
       <h1>Welcome to Tibia-Matchmaking</h1>
       <button
         onClick={() => {
@@ -98,14 +96,10 @@ const Matchmaking = ({ char, onRefresh, updateSearchVocations }: props) => {
             </div>
           ))}
           {/* Accept button */}
-          <button
-            onClick={() => {
-              handleOnAccept();
-            }}
-          >
-            Accept
-          </button>
         </div>
+      )}
+      {party?.partyId && (
+        <AcceptComponent partyId={party.partyId} char={char} />
       )}
     </div>
   );

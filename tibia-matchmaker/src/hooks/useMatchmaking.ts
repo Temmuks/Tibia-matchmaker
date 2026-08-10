@@ -10,10 +10,11 @@ export const useMatchmaking = () => {
   const [name] = useState<string>(() => {
     return localStorage.getItem("character") ?? "";
   });
+  const [party, setParty] = useState<PartyType>();
 
   useEffect(() => {
-    const client = createStompClient((char) => {
-      setTeam(char);
+    const client = createStompClient((p) => {
+      setParty(p);
     }, `/topic/reply/${name}`);
     client.activate();
     clientRef.current = client;
@@ -30,11 +31,5 @@ export const useMatchmaking = () => {
     });
   };
 
-  const acceptParty = (msg: CharType) => {
-    clientRef.current?.publish({
-      destination: `/app/matchmaker/accept`,
-      body: JSON.stringify(msg),
-    });
-  };
-  return { searchTeam, team, setTeam, acceptParty };
+  return { searchTeam, team, setTeam, party, setParty };
 };
