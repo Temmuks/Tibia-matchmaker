@@ -24,9 +24,9 @@ const AcceptComponent = ({ partyId, char }: props) => {
       >
         Accept
       </button>
-      {accepted.map((c) => (
+      {accepted.map((c, i) => (
         <div>
-          <p>Player: {c} has accepted</p>
+          <p>Player: {i + 1} has accepted</p>
         </div>
       ))}
     </div>
