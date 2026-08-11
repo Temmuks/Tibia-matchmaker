@@ -12,11 +12,11 @@ export const useMatchmaking = () => {
 
   useEffect(() => {
     const unsubscribe = subscribe((p) => {
-      setParty(p)
-    }, `/topic/reply/${name}`)
+      setParty(p);
+    }, `/topic/reply/${name}`);
 
     return () => {
-      unsubscribe()
+      unsubscribe();
     };
   }, []);
 

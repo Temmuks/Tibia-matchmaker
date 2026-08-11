@@ -3,11 +3,10 @@ import type { PartyType } from "../types/PartyType";
 import { sendMessage, subscribe } from "../stompClient/stomp";
 
 export const useParty = (party: string | undefined) => {
-  //   const { party, setParty } = useMatchmaking();
   const [accepted, setAccepted] = useState<String[]>([]);
   useEffect(() => {
     const unsubscribe = subscribe((p) => {
-      console.log(p)
+      console.log(p);
       if (p.Status === "Accepted") {
         setAccepted((prev) => [...prev, p.Status]);
       }
@@ -18,10 +17,12 @@ export const useParty = (party: string | undefined) => {
     };
   });
   const acceptParty = (msg: PartyType) => {
-    sendMessage(
-      "/app/matchmaker/accept",
-      JSON.stringify(msg),
-    );
+    sendMessage("/app/matchmaker/accept", JSON.stringify(msg));
   };
-  return { acceptParty, accepted };
+
+  const declineParty = (msg: PartyType) => {
+    sendMessage("/app/matchmaker/decline", JSON.stringify(msg));
+  };
+
+  return { acceptParty, accepted, declineParty };
 };

@@ -10,27 +10,27 @@ import com.github.Temmuks.tibia_matchmaker_server.Dto.AcceptDeclineInviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.CharacterDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.InviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.PartyDto;
+
 @Service
 public class PartyService {
-    
+
     private HashMap<UUID, PartyDto> activePartys = new HashMap<>();
 
-    public InviteDto createParty (List<CharacterDto> members) {
+    public InviteDto createParty(List<CharacterDto> members) {
         UUID pUuid = UUID.randomUUID();
 
         PartyDto partyDto = new PartyDto();
         partyDto.setPartySize(members.size());
         activePartys.put(pUuid, partyDto);
 
-
         return new InviteDto(pUuid.toString(), members.size());
     }
 
-    public void removeParty (UUID pUuid) {
+    public void removeParty(UUID pUuid) {
         activePartys.remove(pUuid);
     }
 
-    public void acceptedPartyInvite (AcceptDeclineInviteDto invite) {
+    public void acceptedPartyInvite(AcceptDeclineInviteDto invite) {
         PartyDto party = activePartys.get(UUID.fromString(invite.getPartyId()));
 
         party.addMember(invite.getCharacter());
@@ -43,6 +43,11 @@ public class PartyService {
         if (party.getLowestLevel() != 0 || party.getLowestLevel() < invite.getCharacter().getLevel()) {
             party.setLowestLevel(invite.getCharacter().getLevel());
         }
+    }
+
+    public PartyDto getPartyById(String partyId) {
+        return activePartys.get(UUID.fromString(partyId));
+
     }
 
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.AcceptDeclineInviteDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.CharacterDto;
 import com.github.Temmuks.tibia_matchmaker_server.Dto.InviteDto;
+import com.github.Temmuks.tibia_matchmaker_server.Dto.PartyDto;
 import com.github.Temmuks.tibia_matchmaker_server.Service.PartyService;
 import com.github.Temmuks.tibia_matchmaker_server.Service.QueueService;
 
@@ -53,6 +54,12 @@ public class MatchMakerSocket {
         HashMap<String, String> test = new HashMap<>();
         test.put("Status", "Accepted");
         messagingTemplate.convertAndSend("/topic/party/" + invite.getPartyId(), test);
+        PartyDto party = partyService.getPartyById(invite.getPartyId());
+        System.out.println("Did everyone accept? " + (party.getMembers().size() == party.getPartySize()));
+        if (party.getMembers().size() == party.getPartySize()) {
+            System.out.println(party);
+            messagingTemplate.convertAndSend("/topic/team/" + invite.getPartyId(), party.getMembers());
+        }
     }
 
 }
