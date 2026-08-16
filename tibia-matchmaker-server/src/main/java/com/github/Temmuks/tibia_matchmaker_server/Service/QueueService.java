@@ -38,10 +38,17 @@ public class QueueService {
             .filter(c -> c.getCharacter() != character.getCharacter())
             .filter(c -> c.getLevel() < (character.getLevel() / 2) * 3 || c.getLevel() > (character.getLevel() / 3) * 2)
             .filter(c -> c.getPartyVocations().contains(character.getVocation().length() > 8 ? character.getVocation().split(" ")[1] : character.getVocation()))
+            .filter(c -> c.getPartyVocations().size() == character.getPartyVocations().size())
+            .filter(c -> 
+                character.getPartyVocations().stream().filter(
+                    x -> x.equals(c.getVocation())).collect(Collectors.toList())
+                    .equals(c.getPartyVocations().stream().filter(
+                        x -> x.equals(character.getVocation())).collect(Collectors.toList()))
+            )
             .filter(c -> c.isInQueue())
             .collect(Collectors.toList());
 
-        if (matchableCharacterDtos.size() > 0) {
+        if (matchableCharacterDtos.size() > 0 && matchableCharacterDtos.size() >= character.getPartyVocations().size()) {
             matchableCharacterDtos.add(character);
             return matchableCharacterDtos;
         }
